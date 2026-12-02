@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+lots.csv
+lots_all.csv
+data/raw/*
+!data/raw/fx/
+data/uploads/
+dataverse_files*/
+*.zip
+~$*
