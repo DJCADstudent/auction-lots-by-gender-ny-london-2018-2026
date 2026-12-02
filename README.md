@@ -12,29 +12,25 @@ Lot-level results from contemporary art auctions at Christie's, Phillips and Sot
 
 | Folder | Contents |
 |---|---|
-| `docs/` | `scope.md` says which sales are included and why. `analysis_rules.md` says which numbers can be used for what, with the reason for each rule. |
-| `data/out/panel/` | `lots_all.parquet`, one row per lot across all three houses, and the summary and regression tables built from it. |
-| `data/out/full/`, `midseason/`, `phillips/`, `sothebys/` | The lot table, sales log and artist table for each house and tier, with the checks run on each. |
-| `data/out/instagram/` | Follower counts by artist, each with the date it was read. |
-| `data/reference/` | Every decision made by hand, each with its basis. Fee schedules, corrections, name aliases, gender decisions, excluded lots. |
+| `data/` | `lots.parquet`, one row per lot across all three houses. Each row carries its sale, prices, and the artist's gender, birth year, nationality and Instagram followers. `data/README.md` explains every column. |
+| `docs/` | `scope.md` says which sales are included and why. `analysis_rules.md` says which numbers can be used for what, with the reason for each rule. `known_issues.md` lists problems found in the data and not yet repaired. |
+| `code/figures/` | One Python script for each figure in the essay, with the image and the numbers behind it. |
 | `code/` | The Python scripts that collected and built the data. |
 
 ## Opening the data
 
-The lot tables are Parquet files. To open:
+The lot table is a Parquet file. To open:
 
-- **Python** `import pandas as pd` then `lots = pd.read_parquet("data/out/panel/lots_all.parquet")`.
-- **R** `lots <- arrow::read_parquet("data/out/panel/lots_all.parquet")`.
+- **Python** `import pandas as pd` then `lots = pd.read_parquet("data/lots.parquet")`.
+- **R** `lots <- arrow::read_parquet("data/lots.parquet")`.
 - **No code** Excel reads parquet files through Data > Get Data > From File > From Parquet.
-- **To a spreadsheet** In Python, `lots.to_csv("lots_all.csv", index=False)`.
-
-The small tables and the reference files are CSV.
+- **To a spreadsheet** In Python, `lots.to_csv("lots.csv", index=False)`.
 
 ### Preview
 
-This preview shows six of the 45,884 lots and 14 of the 130 columns in `data/out/panel/lots_all.parquet`, two from each house's core sales, as a sample of the data.
+This preview shows six of the 45,884 lots and 14 of the 50 columns in `data/lots.parquet`, two from each house's core sales, as a sample of the data.
 
-| house | sale_date | sale_location | lot_number | artist_name_std | gender_final | creation_year | medium | currency | estimate_low | estimate_high | hammer_used | margin_mid | status |
+| house | sale_date | sale_location | lot_number | artist_name | artist_gender | creation_year | medium | currency | estimate_low | estimate_high | hammer | margin | status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Christie's | 2022-10-14 | London | 336 | Tayeba Begum Lipi | female | 2014 | steel and razor blades | GBP | 8,000 | 12,000 | 6,000 | 0.6 | sold |
 | Christie's | 2024-11-22 | New York | 879 | Cindy Sherman | female | 1980 | gelatin silver print | USD | 80,000 | 120,000 | 120,000 | 1.2 | sold |
@@ -43,7 +39,7 @@ This preview shows six of the 45,884 lots and 14 of the 130 columns in `data/out
 | Sotheby's | 2019-05-17 | New York | 229 | Jan Schoonhoven | male | 1971 | acrylic on papier-mâché relief on board | USD | 100,000 | 150,000 | 150,000 | 1.2 | sold |
 | Sotheby's | 2019-05-17 | New York | 273 | Willem de Kooning | male | 1975 | charcoal on vellum mounted to paper | USD | 40,000 | 60,000 | 40,000 | 0.8 | sold |
 
-**Why `margin_mid` matters** It is the hammer price divided by the middle of the house's estimate, and it is the main measure in the essay. The estimate is what the house's specialists expected the lot to fetch, and the hammer is what bidders paid. A value of 1.2 means the lot sold 20% above expectation, and 0.8 means 20% below. Because it is a ratio, a £10,000 print and a $10 million painting can be compared directly, which raw prices do not allow. Comparing the margin for women and men within the same sale shows whether the houses expected too little or too much of one group, with the sale's date, city, house and mood held equal.
+**Why `margin` matters** It is the hammer price divided by the middle of the house's estimate, and it is the main measure in the essay. The estimate is what the house's specialists expected the lot to fetch, and the hammer is what bidders paid. A value of 1.2 means the lot sold 20% above expectation, and 0.8 means 20% below. Because it is a ratio, a £10,000 print and a $10 million painting can be compared directly, which raw prices do not allow. Comparing the margin for women and men within the same sale shows whether the houses expected too little or too much of one group, with the sale's date, city, house and mood held equal.
 
 **Not every lot in the table is in the analysis** The analysis uses only work made in 1945 or later as a way to focus on post-war and contemporary art.
 
@@ -55,7 +51,9 @@ This preview shows six of the 45,884 lots and 14 of the 130 columns in `data/out
 - **Artist gender and nationality** [Wikidata](https://www.wikidata.org), with gaps resolved manually. Gender is never inferred from a name.
 - **Exchange rates** Federal Reserve H.10, [US dollars per pound](https://www.federalreserve.gov/releases/h10/hist/dat00_uk.htm).
 
-`provenance`, `capture_stamp` and the `_source` columns record the origin of each row and field.
+- **Instagram followers** Each artist's profile page on [instagram.com](https://www.instagram.com), read between 29 November and 2 December 2026.
+
+`page_date`, `page_source`, `hammer_source` and `gender_source` record the origin of each row and field.
 
 ## Related data
 
@@ -64,21 +62,20 @@ This preview shows six of the 45,884 lots and 14 of the 130 columns in `data/out
 
 ## Running the code
 
-These commands rebuild the combined panel, the regression table, the analysis tables and the figure from the per-house lot tables in this repository. They also write CSV copies of the lot tables, which git ignores.
+These commands redraw the essay's four figures from `data/lots.parquet`. Each script writes its image and a CSV of the numbers behind it into `code/figures/`.
 
 ```
 python -m venv .venv
 .venv/bin/pip install -r code/requirements.txt
-.venv/bin/python code/derived_columns.py
-.venv/bin/python code/build_panel.py
-.venv/bin/python code/regressions.py
-.venv/bin/python code/analysis.py
-.venv/bin/python code/figure_half_year.py
+.venv/bin/python code/figures/figure1_margin_by_year.py
+.venv/bin/python code/figures/figure2_estimates_and_prices.py
+.venv/bin/python code/figures/figure3_share_by_generation.py
+.venv/bin/python code/figures/figure4_market_and_index.py
 ```
 
-The collection scripts are included to record the method. The web pages saved during collection are too numerous to be in this repository.
+The other scripts in `code/` collected and built the lot table. They are included to record the method and do not run from this repository, because the saved web pages and working tables they read are not included.
 
 ## Care in use
 
-- The gender files name living people. A label of trans or non-binary is recorded only where the artist has used it publicly of themselves (rule 7.4), so those counts may be an undercount.
+- The lot table records the gender of living people. A label of trans or non-binary is recorded only where the artist has used it publicly of themselves (rule 7.4), so those counts may be an undercount.
 - Read `docs/analysis_rules.md` before comparing houses. Unsold lots, hammer prices and catalogue detail are not equally reliable across houses and years.
