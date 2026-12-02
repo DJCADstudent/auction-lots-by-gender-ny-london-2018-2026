@@ -23,12 +23,13 @@ The lot table is a Parquet file. To open:
 
 - **Python** `import pandas as pd` then `lots = pd.read_parquet("data/lots.parquet")`.
 - **R** `lots <- arrow::read_parquet("data/lots.parquet")`.
-- **No code** Excel reads parquet files through Data > Get Data > From File > From Parquet.
+- **No code** Excel on Windows reads parquet files through Data > Get Data > From File > From Parquet.
+- **In text editor** Use Data Wrangler extension in VS Code.
 - **To a spreadsheet** In Python, `lots.to_csv("lots.csv", index=False)`.
 
 ### Preview
 
-This preview shows six of the 45,884 lots and 14 of the 50 columns in `data/lots.parquet`, two from each house's core sales, as a sample of the data.
+This preview shows six of the 45,884 lots and 14 of the 50 columns in `data/lots.parquet`, two from each house's marquee sales, as a sample of the data.
 
 | house | sale_date | sale_location | lot_number | artist_name | artist_gender | creation_year | medium | currency | estimate_low | estimate_high | hammer | margin | status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -38,10 +39,6 @@ This preview shows six of the 45,884 lots and 14 of the 50 columns in `data/lots
 | Phillips | 2026-03-07 | London | 138 | P. S. Krøyer | male | 1874 | oil on canvas | GBP | 25,000 | 35,000 | 25,000 | 0.8333 | sold |
 | Sotheby's | 2019-05-17 | New York | 229 | Jan Schoonhoven | male | 1971 | acrylic on papier-mâché relief on board | USD | 100,000 | 150,000 | 150,000 | 1.2 | sold |
 | Sotheby's | 2019-05-17 | New York | 273 | Willem de Kooning | male | 1975 | charcoal on vellum mounted to paper | USD | 40,000 | 60,000 | 40,000 | 0.8 | sold |
-
-**Why `margin` matters** It is the hammer price divided by the middle of the house's estimate, and it is the main measure in the essay. The estimate is what the house's specialists expected the lot to fetch, and the hammer is what bidders paid. A value of 1.2 means the lot sold 20% above expectation, and 0.8 means 20% below. Because it is a ratio, a £10,000 print and a $10 million painting can be compared directly, which raw prices do not allow. Comparing the margin for women and men within the same sale shows whether the houses expected too little or too much of one group, with the sale's date, city, house and mood held equal.
-
-**Not every lot in the table is in the analysis** The analysis uses only work made in 1945 or later as a way to focus on post-war and contemporary art.
 
 ## Sources
 
