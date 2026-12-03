@@ -8,14 +8,6 @@ Lot-level results from contemporary art auctions at Christie's, Phillips and Sot
 
 **Licence** None. The auction records remain the property of the houses that published them and are gathered here for study and research purposes only.
 
-## What is here
-
-| Folder | Contents |
-|---|---|
-| `data/` | `lots.parquet`, one row per lot across all three houses. Each row carries its sale, prices, and the artist's gender, birth year, nationality and Instagram followers. `data/README.md` explains every column. |
-| `docs/` | `scope.md` says which sales are included and why. `analysis_rules.md` says which numbers can be used for what, with the reason for each rule. `known_issues.md` lists problems found in the data and not yet repaired. |
-| `code/figures/` | One Python script for each figure in the essay, with the image and the numbers behind it. |
-| `code/` | The Python scripts that collected and built the data. |
 
 ## Opening the data
 
@@ -36,7 +28,7 @@ This preview shows six of the 45,884 lots and 14 of the 50 columns in `data/lots
 | Christie's | 2022-10-14 | London | 336 | Tayeba Begum Lipi | female | 2014 | steel and razor blades | GBP | 8,000 | 12,000 | 6,000 | 0.6 | sold |
 | Christie's | 2024-11-22 | New York | 879 | Cindy Sherman | female | 1980 | gelatin silver print | USD | 80,000 | 120,000 | 120,000 | 1.2 | sold |
 | Phillips | 2019-05-15 | New York | 427 | Paul McCarthy | male | 2003 | Cibachrome print on aluminum | USD | 12,000 | 18,000 | 12,000 | 0.8 | sold |
-| Phillips | 2026-03-07 | London | 138 | P. S. Krøyer | male | 1874 | oil on canvas | GBP | 25,000 | 35,000 | 25,000 | 0.8333 | sold |
+| Phillips | 2024-03-08 | London | 127 | Tracey Emin | female | 1997 | neon | GBP | 60,000 | 80,000 | 110,000 | 1.5714 | sold |
 | Sotheby's | 2019-05-17 | New York | 229 | Jan Schoonhoven | male | 1971 | acrylic on papier-mâché relief on board | USD | 100,000 | 150,000 | 150,000 | 1.2 | sold |
 | Sotheby's | 2019-05-17 | New York | 273 | Willem de Kooning | male | 1975 | charcoal on vellum mounted to paper | USD | 40,000 | 60,000 | 40,000 | 0.8 | sold |
 
@@ -74,5 +66,4 @@ The other scripts in `code/` collected and built the lot table. They are include
 
 ## Care in use
 
-- The lot table records the gender of living people. A label of trans or non-binary is recorded only where the artist has used it publicly of themselves (rule 7.4), so those counts may be an undercount.
-- Read `docs/analysis_rules.md` before comparing houses. Unsold lots, hammer prices and catalogue detail are not equally reliable across houses and years.
+- The lot table records the gender of living people. A label of trans or non-binary is recorded only where the artist has used it publicly of themselves (and it's possible that those counts may be an undercount).
